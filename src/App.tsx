@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Github, Linkedin, Mail, X, Home, User, Code2, FileText, FolderKanban, GraduationCap } from 'lucide-react'
+import { Github, Linkedin, Mail, X, User, Code2, FileText, FolderKanban, GraduationCap, Moon, Sun, AppWindow, Diamond } from 'lucide-react'
 
 const EMAIL = 'Dancabilitazan@gmail.com'
 const GITHUB = 'https://github.com/pdac0926'
@@ -8,8 +8,8 @@ const LINKEDIN = 'https://www.linkedin.com/in/pablo-donmari-cabilitazan-99025118
 const img = (n: string) => `/images/${n}.webp`
 
 const menu = [
-  { id: 'home', label: 'Home', Icon: Home }, { id: 'about', label: 'About', Icon: User },
-  { id: 'skills', label: 'Skills', Icon: Code2 }, { id: 'resume', label: 'Resume', Icon: FileText },
+  { id: 'home', label: 'Home', Icon: AppWindow }, { id: 'about', label: 'About', Icon: User },
+  { id: 'skills', label: 'Skills', Icon: Diamond }, { id: 'resume', label: 'Resume', Icon: FileText },
   { id: 'contact', label: 'Contact', Icon: Mail },
 ]
 const strip = ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'PHP', 'MySQL', 'WordPress', 'Elementor', 'WooCommerce', 'ChatGPT', 'Claude AI', 'Canva']
@@ -35,14 +35,60 @@ const projects = [
     tags: ['Claude Code AI', 'Netlify', 'Supabase'], url: 'https://lecille-math.netlify.app' },
 ]
 type P = (typeof projects)[number]
-const Pills = ({ items }: { items: string[] }) => <>{items.map(i => <span key={i} className="pill">{i}</span>)}</>
+const skillInfo: Record<string, string> = {
+  HTML5: 'The standard language used to build the structure of web pages.', CSS3: 'Used to style web pages: colors, fonts, spacing and layout.',
+  JavaScript: 'Adds interactive features to websites, like menus and forms.', Bootstrap: 'A ready-made set of styles and components for building responsive pages faster.',
+  PHP: 'A server-side language for building dynamic websites. Used in my MIS internship ticketing system.', MySQL: 'A database system for storing and organizing website data.',
+  'Front-End Development': 'Building the parts of a website that visitors see and use.', WordPress: 'A website platform I use to build and manage sites, such as TechFix.',
+  Elementor: 'A drag-and-drop page builder for WordPress, used to design the TechFix pages.', WooCommerce: 'The WordPress online store plugin, used for TechFix product listings and shopping features.',
+  'Plugin Management': 'Choosing, installing and updating WordPress plugins safely.', 'Website Customization': 'Changing the look and features of a website to fit a goal.',
+  'Website Maintenance': 'Keeping a website updated, secure and working well.', ChatGPT: 'An AI assistant I use for learning, writing and solving problems.',
+  'Claude AI': 'An AI assistant I use for learning, writing and solving problems.', 'Claude Code': 'An AI coding tool I use to help with development tasks.',
+  'AI-Assisted Development': 'Using AI tools to help plan, write and check code.', 'Microsoft Word': 'Creating and formatting documents.',
+  'Microsoft Excel': 'Organizing data and working with spreadsheets.', 'Microsoft PowerPoint': 'Creating presentations and slides.', Canva: 'Designing simple graphics and visual content.',
+  'Website Troubleshooting': 'Finding and fixing problems on a website.', 'System Testing': 'Checking that a system works correctly before it is used.',
+  'Basic SEO': 'Basic steps that help a website show up in search results.', 'Problem Solving': 'Breaking a problem into steps and finding a working solution.',
+}
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+const info: Record<string, string> = Object.fromEntries(Object.entries(skillInfo).map(([k, v]) => [norm(k), v]))
+info.html = info.html5; info.css = info.css3
+const TipCtx = createContext<(el: HTMLElement, text: string) => void>(() => {})
+const Pills = ({ items, plain }: { items: string[]; plain?: boolean }) => {
+  const show = useContext(TipCtx)
+  return <>{items.map(i => { const d = info[norm(i)]; return d && !plain
+    ? <button type="button" key={i} className="pill tip" onClick={e => { e.stopPropagation(); show(e.currentTarget, d) }}>{i}</button>
+    : <span key={i} className="pill">{i}</span> })}</>
+}
 
 export default function App() {
   const [open, setOpen] = useState<P | null>(null)
   const [active, setActive] = useState('home')
+  const [tip, setTip] = useState<{ t: string; k: HTMLElement; x: number; y: number } | null>(null)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => { try { return localStorage.getItem('gfTheme') === 'light' ? 'light' : 'dark' } catch { return 'dark' } })
+  const [prog, setProg] = useState(0)
+  const [navOn, setNavOn] = useState(false)
+  const showTip = useCallback((el: HTMLElement, t: string) => {
+    const r = el.getBoundingClientRect()
+    setTip(p => (p && p.k === el ? null : { t, k: el, x: Math.max(8, Math.min(r.left, window.innerWidth - 270)), y: r.bottom + 8 }))
+  }, [])
   useEffect(() => {
-    const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-35% 0px -55% 0px' })
-    menu.forEach(m => { const el = document.getElementById(m.id); el && obs.observe(el) })
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('gfTheme', theme) } catch { /* ignore */ }
+  }, [theme])
+  useEffect(() => {
+    const hide = () => setTip(null)
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && hide()
+    const scroll = () => {
+      const m = document.documentElement.scrollHeight - window.innerHeight
+      setProg(m > 0 ? Math.min(1, window.scrollY / m) : 0); setNavOn(window.scrollY > 260); hide()
+    }
+    window.addEventListener('scroll', scroll, { passive: true }); window.addEventListener('resize', hide)
+    window.addEventListener('click', hide); window.addEventListener('keydown', key)
+    return () => { window.removeEventListener('scroll', scroll); window.removeEventListener('resize', hide); window.removeEventListener('click', hide); window.removeEventListener('keydown', key) }
+  }, [])
+  useEffect(() => {
+    const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-35% 0px -55% 0px' });
+    [...menu.map(m => m.id), 'projects'].forEach(id => { const el = document.getElementById(id); el && obs.observe(el) })
     return () => obs.disconnect()
   }, [])
   useEffect(() => {
@@ -52,14 +98,22 @@ export default function App() {
   }, [open])
 
   return (
-    <>
+    <TipCtx.Provider value={showTip}>
+      <div id="scroll-progress" style={{ transform: `scaleX(${prog})` }} />
+      <nav className={`m-nav ${navOn ? 'on' : ''}`} aria-label="Sections">
+        {[...menu, { id: 'projects', label: 'Projects' }].map(m => <a key={m.id} href={`#${m.id}`} className={active === m.id ? 'active' : ''}>{m.label}</a>)}
+      </nav>
+      <button id="gf-theme" onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))} aria-label="Switch between dark and light theme">
+        {theme === 'dark' ? <Moon size={20} /> : <Sun size={20} />}
+      </button>
+      {tip && <div className="skill-tip" role="status" style={{ left: tip.x, top: tip.y }}>{tip.t}</div>}
       <aside className="sidebar">
         <img src="/images/badge.png" alt="Pablo Donmari Cabilitazan" />
         <h1>Pablo Donmari Cabilitazan</h1>
         <div className="social">
-          <a href={GITHUB} aria-label="GitHub"><Github size={18} /></a>
-          <a href={LINKEDIN} aria-label="LinkedIn"><Linkedin size={18} /></a>
-          <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail size={18} /></a>
+          <a href={GITHUB} aria-label="GitHub"><Github size={22} /></a>
+          <a href={LINKEDIN} aria-label="LinkedIn"><Linkedin size={22} /></a>
+          <a href={`mailto:${EMAIL}`} aria-label="Email"><Mail size={22} /></a>
         </div>
         <hr />
         <nav className="menu" aria-label="Main">
@@ -193,7 +247,7 @@ export default function App() {
                 <div className="pop">
                   <p className="cat">{open.cat}</p><h2>{open.name}</h2><p className="sub">{open.sub}</p>
                   <p>{open.desc}</p><ul>{open.points.map(x => <li key={x}>{x}</li>)}</ul>
-                  <div className="tags"><Pills items={open.tags} /></div>
+                  <div className="tags"><Pills items={open.tags} plain /></div>
                   {open.url && <a className="btn solid" style={{ marginTop: 20 }} href={open.url} target="_blank" rel="noreferrer">Visit Website</a>}
                 </div>
               </div>
@@ -201,6 +255,6 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </TipCtx.Provider>
   )
 }

@@ -89,3 +89,86 @@ footer{margin:48px 0 32px var(--left);font-size:14px;color:var(--muted)}
 .pop{padding:8px 36px 40px}.pop h2{margin:0 0 4px;font:800 34px 'Plus Jakarta Sans',sans-serif}.pop .sub{font-weight:700;color:var(--muted);margin:0 0 16px}
 .pop p{line-height:1.7}.pop ul{padding-left:20px;line-height:1.7}.pop .tags{margin-top:20px}
 @media(max-width:767px){.modal{max-width:94vw;border-radius:20px}.pop{padding:8px 22px 28px}.pop h2{font-size:28px}}
+
+/* ===== Black theme (the gitfolio look from your WordPress CSS) ===== */
+:root{--gf-bg:#0a0a0a;--gf-text:#fff;--gf-gray:rgb(180,180,180);--gf-card:rgb(20,20,20);--gf-surface:rgb(32,32,32);--gf-border:rgba(255,255,255,.1);--gf-shadow:rgba(0,0,0,.55);color-scheme:dark;
+--navy:var(--gf-text);--orange:var(--gf-text);--orange-dark:var(--gf-gray);--card:var(--gf-card);--sand:var(--gf-surface);--line:var(--gf-border);--text:var(--gf-gray);--muted:var(--gf-gray)}
+html[data-theme=light]{--gf-bg:#fff;--gf-text:rgb(10,10,10);--gf-gray:rgb(80,80,80);--gf-card:#fff;--gf-surface:rgb(244,244,244);--gf-border:rgba(0,0,0,.08);--gf-shadow:rgba(0,0,0,.06);color-scheme:light}
+@media(min-width:1025px){:root{--side:clamp(280px,25vw,380px);--left:calc(var(--side) + 56px);--gutter:40px}}
+html{background:var(--gf-bg)}
+body{background:transparent;color:var(--gf-gray);font-family:'Poppins',sans-serif}
+h1,h2,h3,h4{font-family:'Questrial','Poppins',sans-serif}
+::selection{background:var(--gf-text);color:var(--gf-bg)}
+body::before{content:"";position:fixed;top:0;bottom:0;left:0;z-index:-1;width:calc(var(--side) + 160px);pointer-events:none;background:url(/images/badge.png) center/cover no-repeat;filter:blur(70px) saturate(1.4);opacity:.55;transform:scale(1.3)}
+html[data-theme=light] body::before{opacity:.35}
+/* glass sidebar */
+.sidebar{--sb:#fff;background:rgba(255,255,255,.1) linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 55%);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border-right:1px solid rgba(255,255,255,.14);box-shadow:0 8px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);align-items:flex-start;justify-content:center;gap:16px;padding:4vh 24px;color:var(--sb)}
+html[data-theme=light] .sidebar{--sb:rgb(10,10,10);background:rgba(255,255,255,.55) linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.25) 55%);border-right-color:rgba(0,0,0,.08);box-shadow:0 8px 40px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8)}
+.sidebar img{width:180px;height:180px;border-radius:5px;object-fit:cover;object-position:top}
+.sidebar h1{color:var(--sb);font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;text-align:left}
+.social a{color:var(--sb);border-radius:5px;background:rgba(255,255,255,.14)}.social a:hover{background:rgba(255,255,255,.28)}
+html[data-theme=light] .social a{background:rgba(0,0,0,.06)}
+.sidebar hr{display:none}
+.menu a{color:var(--sb);font-family:'Questrial',sans-serif;font-size:18px;border-radius:5px}
+.menu a:hover,.menu a.active{background:rgba(255,255,255,.14);box-shadow:none;color:var(--sb);font-weight:400;text-decoration:underline}
+.menu a:hover svg,.menu a.active svg{color:var(--sb)}
+html[data-theme=light] .menu a:hover,html[data-theme=light] .menu a.active{background:rgba(0,0,0,.07)}
+@media(max-width:1024px){
+body::before{width:100%;bottom:auto;height:420px}
+.sidebar{justify-content:flex-start;padding:28px var(--gutter) 12px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
+.sidebar img{width:84px;height:84px}.sidebar h1{font-size:18px}
+.menu a{background:rgba(255,255,255,.1);border:0;font-size:15px;color:var(--sb)}
+html[data-theme=light] .menu a{background:rgba(0,0,0,.06)}}
+/* content */
+.hero h1{font-family:'Questrial','Poppins',sans-serif}
+.hero h2{color:var(--gf-gray);font-family:'Poppins',sans-serif}
+.title,.about h2,.contact h2{font:700 50px/1.1 'Questrial','Poppins',sans-serif;letter-spacing:-.5px;color:var(--gf-text)}
+.title::after,.about h2::after,.contact h2::after{content:"."}
+@media(max-width:767px){.title,.about h2,.contact h2{font-size:36px}}
+.card,.pcard,.resume,.strip,.contact,.modal,.clink{border-radius:5px}
+.card,.pcard,.resume,.contact{background:var(--gf-card);border:1px solid var(--gf-border);box-shadow:0 0 0 transparent;transition:.4s ease-in-out}
+.card:hover,.pcard:hover{border-color:transparent;box-shadow:0 15px 35px var(--gf-shadow);transform:scale(1.03)}
+.about{background:transparent;border-radius:0;padding:0}
+.row,.pill{background:var(--gf-surface);border-radius:5px}
+.skills .pill:hover{transform:none;background:var(--gf-surface);box-shadow:none}
+.pill.tip{border:0;font-family:inherit;cursor:pointer}.pill.tip:hover{background:var(--gf-border)}
+.head h3{font-size:22px;letter-spacing:0;text-transform:lowercase}.head h3::first-letter{text-transform:uppercase}
+.ico{background:transparent;border:1px solid var(--gf-border);border-radius:5px;color:var(--gf-text)}
+.btn{border-radius:5px;border:1px solid var(--gf-text)}
+.btn.solid{background:var(--gf-text);color:var(--gf-bg)}.btn.solid:hover{background:var(--gf-text);border-color:var(--gf-text);opacity:.85}
+.btn.ghost{color:var(--gf-text)}.btn.ghost:hover{background:var(--gf-text);color:var(--gf-bg)}
+.contact{color:var(--gf-text)}.contact h3{color:var(--gf-text)}.contact p{color:var(--gf-gray)}
+.clink{background:var(--gf-surface);color:var(--gf-text)}.clink:hover{background:var(--gf-text);color:var(--gf-bg);transform:scale(1.02)}
+.form label{color:var(--gf-text)}
+.form input,.form textarea{background:var(--gf-card);border:1px solid var(--gf-border);border-radius:5px;color:var(--gf-text)}
+.form input:focus,.form textarea:focus{border-color:var(--gf-text)}
+.form button{background:var(--gf-text);color:var(--gf-bg);border-radius:5px}.form button:hover{background:var(--gf-text);opacity:.85}
+.overlay{background:rgba(0,0,0,.7)}.modal{border:1px solid var(--gf-border)}
+.close{border-radius:5px;background:var(--gf-card);color:var(--gf-text);border:1px solid var(--gf-border)}
+.scroll img{border-radius:5px}
+.pop h2{color:var(--gf-text);font-family:'Questrial','Poppins',sans-serif;font-weight:700}.pop p,.pop li{color:var(--gf-gray)}
+footer{color:var(--gf-text);font-weight:700}
+/* extras */
+.skill-tip{position:fixed;z-index:1000;max-width:260px;padding:12px 16px;background:var(--gf-text);color:var(--gf-bg);font-size:14px;line-height:1.5;border-radius:5px;box-shadow:0 8px 24px var(--gf-shadow)}
+#scroll-progress{position:fixed;top:0;left:0;z-index:9999;width:100%;height:3px;background:var(--gf-text);transform-origin:0 50%;pointer-events:none}
+.m-nav{position:fixed;top:0;left:0;right:0;z-index:9000;display:none;gap:8px;padding:10px 16px;overflow-x:auto;background:color-mix(in srgb,var(--gf-bg) 92%,transparent);border-bottom:1px solid var(--gf-border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translateY(-110%);transition:transform .35s;scrollbar-width:none}
+.m-nav.on{transform:none}.m-nav a{flex:none;padding:9px 16px;border-radius:5px;font-size:14px;font-weight:600;color:var(--gf-text);text-decoration:none;white-space:nowrap}
+.m-nav a.active{background:var(--gf-text);color:var(--gf-bg)}
+@media(max-width:1024px){.m-nav{display:flex}}
+#gf-theme{position:fixed;right:24px;bottom:30px;z-index:9500;display:grid;place-items:center;width:44px;height:44px;padding:0;background:var(--gf-card);color:var(--gf-text);border:1px solid var(--gf-border);border-radius:50%;cursor:pointer;transition:.4s ease-in-out}
+#gf-theme:hover{transform:scale(1.1);box-shadow:0 15px 35px var(--gf-shadow)}
+html::before{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--gf-bg);pointer-events:none;animation:gfOut .8s ease 1.4s forwards}
+html::after{content:"";position:fixed;top:calc(50% - 25px);left:calc(50% - 25px);z-index:2147483001;box-sizing:border-box;width:50px;height:50px;border:2px solid transparent;border-bottom-color:var(--gf-text);border-radius:50%;pointer-events:none;animation:gfSpin .5s linear infinite,gfOut .8s ease 1.4s forwards}
+@keyframes gfSpin{to{transform:rotate(360deg)}}@keyframes gfOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html::before,html::after{display:none}.card:hover,.pcard:hover,.clink:hover,#gf-theme:hover{transform:none}}
+
+/* ===== Sidebar like the WordPress version: centered photo, name, icons, divider, left menu ===== */
+.sidebar{align-items:center;text-align:center}
+.sidebar h1{text-align:center}
+.social{justify-content:center;gap:14px}
+.social a{width:42px;height:42px}
+.sidebar hr{display:block;width:80%;margin:6px 0;border:0;border-top:1px solid rgba(255,255,255,.7)}
+html[data-theme=light] .sidebar hr{border-top-color:rgba(0,0,0,.35)}
+.menu a{text-align:left}
+.menu a:hover,.menu a.active{font-weight:700}
+@media(max-width:1024px){.sidebar{text-align:left;align-items:center}.sidebar h1{text-align:left}.sidebar hr{display:none}.social{justify-content:flex-start}}
