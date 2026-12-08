@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Github, Linkedin, Mail, X, User, Code2, FileText, FolderKanban, GraduationCap, Moon, Sun, AppWindow, Diamond } from 'lucide-react'
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
+import { Github, Linkedin, Mail, X, User, Code2, FileText, FolderKanban, GraduationCap, Moon, Sun, AppWindow, Diamond, ArrowUpRight } from 'lucide-react'
 
 const EMAIL = 'Dancabilitazan@gmail.com'
 const GITHUB = 'https://github.com/pdac0926'
@@ -35,6 +35,7 @@ const projects = [
     tags: ['Claude Code AI', 'Netlify', 'Supabase'], url: 'https://lecille-math.netlify.app' },
 ]
 type P = (typeof projects)[number]
+const rv = { initial: { opacity: 0, y: 40 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-80px' }, transition: { duration: 0.8, ease: [0.2, 0.8, 0.2, 1] as [number, number, number, number] } }
 const skillInfo: Record<string, string> = {
   HTML5: 'The standard language used to build the structure of web pages.', CSS3: 'Used to style web pages: colors, fonts, spacing and layout.',
   JavaScript: 'Adds interactive features to websites, like menus and forms.', Bootstrap: 'A ready-made set of styles and components for building responsive pages faster.',
@@ -72,6 +73,10 @@ export default function App() {
     setTip(p => (p && p.k === el ? null : { t, k: el, x: Math.max(8, Math.min(r.left, window.innerWidth - 270)), y: r.bottom + 8 }))
   }, [])
   useEffect(() => {
+    const mv = (e: PointerEvent) => { const r = document.documentElement.style; r.setProperty('--mx', e.clientX + 'px'); r.setProperty('--my', e.clientY + 'px') }
+    window.addEventListener('pointermove', mv); return () => window.removeEventListener('pointermove', mv)
+  }, [])
+  useEffect(() => {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('gfTheme', theme) } catch { /* ignore */ }
   }, [theme])
@@ -98,7 +103,8 @@ export default function App() {
   }, [open])
 
   return (
-    <TipCtx.Provider value={showTip}>
+    <MotionConfig reducedMotion="user"><TipCtx.Provider value={showTip}>
+      <div className="spot" aria-hidden="true" /><div className="grain" aria-hidden="true" />
       <div id="scroll-progress" style={{ transform: `scaleX(${prog})` }} />
       <nav className={`m-nav ${navOn ? 'on' : ''}`} aria-label="Sections">
         {[...menu, { id: 'projects', label: 'Projects' }].map(m => <a key={m.id} href={`#${m.id}`} className={active === m.id ? 'active' : ''}>{m.label}</a>)}
@@ -122,8 +128,9 @@ export default function App() {
       </aside>
 
       <main>
-        <section id="home" className="sec first hero">
-          <h1>Building Digital Experiences Through Web Development.</h1>
+        <motion.section {...rv} id="home" className="sec first hero">
+          <p className="chip"><i />Open to entry-level web developer roles</p>
+          <h1>Building digital experiences through <em>web development.</em></h1>
           <h2>Web Design &amp; Development.</h2>
           <div className="btns"><a className="btn solid" href="#projects">View My Projects</a><a className="btn ghost" href="#contact">Get In Touch</a></div>
           <div className="strip">
@@ -159,39 +166,39 @@ export default function App() {
               <p>Hiring or want to connect? Send me a message.</p><p><b>{EMAIL}</b></p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="about" className="sec about">
-          <h2>Getting to Know Me</h2>
+        <motion.section {...rv} id="about" className="sec about">
+          <h2 data-n="01">Getting to Know Me</h2>
           <div>
             <p>I'm Pablo Donmari Cabilitazan, a web developer from the Philippines with a strong interest in building practical, well-designed websites.</p>
             <p>I enjoy turning ideas into functional websites with clean layouts, modern design, and a good user experience. I have hands-on experience with WordPress, Elementor, HTML, and CSS, and I'm always looking for ways to improve my skills and explore new tools and technologies.</p>
             <p>I approach every project as an opportunity to learn, solve problems, and deliver quality results. I'm looking forward to working with others, gaining more real-world experience, and continuing to grow as a web developer.</p>
             <a className="btn solid" href="#resume">View Resume</a>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="skills" className="sec skills">
-          <h2 className="title">My Skills &amp; Technologies</h2>
+        <motion.section {...rv} id="skills" className="sec skills">
+          <h2 className="title" data-n="02">My Skills &amp; Technologies</h2>
           {skills.map(g => <div className="card" key={g.t}><h3>{g.t}</h3><div><Pills items={g.s} /></div></div>)}
-        </section>
+        </motion.section>
 
-        <section id="projects" className="sec projects">
-          <h2 className="title">Selected Projects</h2>
+        <motion.section {...rv} id="projects" className="sec projects">
+          <h2 className="title" data-n="03">Selected Projects</h2>
           {projects.map(p => (
             <article className="pcard" key={p.name}>
-              <img src={img(p.card)} alt={`${p.name} screenshot`} loading="lazy" />
+              <div className="pimg"><img src={img(p.card)} alt={`${p.name} screenshot`} loading="lazy" /></div>
               <div className="pbody">
                 <p className="cat">{p.cat}</p><h3>{p.name}</h3><p>{p.sub}</p>
                 <div><Pills items={p.tags} /></div>
-                <button className="btn solid" onClick={() => setOpen(p)}>View Details</button>
+                <button className="btn solid" onClick={() => setOpen(p)}>View details <ArrowUpRight size={16} /></button>
               </div>
             </article>
           ))}
-        </section>
+        </motion.section>
 
-        <section id="resume" className="sec">
-          <h2 className="title">Curriculum Vitae</h2>
+        <motion.section {...rv} id="resume" className="sec">
+          <h2 className="title" data-n="04">Curriculum Vitae</h2>
           <div className="resume">
             <div><p className="name">Pablo Donmari Cabilitazan</p><p><b>Web Developer</b></p><p>La Union, Philippines · {EMAIL} · github.com/pdac0926</p></div>
             <hr /><h3>PROFESSIONAL SUMMARY</h3>
@@ -209,11 +216,11 @@ export default function App() {
             <hr /><h3>EDUCATION</h3>
             <div><p><b>Bachelor of Science in Information Technology</b></p><p>University of the Cordilleras, Baguio City, Benguet · 2025</p></div>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="contact" className="sec contact">
+        <motion.section {...rv} id="contact" className="sec contact">
           <div>
-            <h2>Let's Connect</h2>
+            <h2 data-n="05">Let's Connect</h2>
             <p>I'm currently looking for opportunities to grow, learn, and begin my professional journey in web development. If you're hiring, have an opportunity, or would simply like to connect, I'd love to hear from you.</p>
             <a className="clink" href={GITHUB}><Github size={20} />github.com/pdac0926</a>
             <a className="clink" href={LINKEDIN}><Linkedin size={20} />linkedin.com/in/pablo-donmari-cabilitazan-990251188</a>
@@ -232,7 +239,7 @@ export default function App() {
             <div className="f"><label htmlFor="ms">Message *</label><textarea id="ms" name="message" required /></div>
             <button type="submit">Send message</button>
           </form>
-        </section>
+        </motion.section>
       </main>
       <footer>© {new Date().getFullYear()} Pablo Donmari Cabilitazan</footer>
 
@@ -255,6 +262,6 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </TipCtx.Provider>
+    </TipCtx.Provider></MotionConfig>
   )
 }
